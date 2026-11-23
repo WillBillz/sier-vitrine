@@ -1,5 +1,5 @@
 {
-  "_leia": "Preços em reais. Peso em kg e medidas da caixa de envio em cm. Enquanto 'provisorio' for true em algum item, a loja só funciona em modo de teste (não cobra de verdade).",
+  "_leia": "Preços em reais. Peso em kg e medidas da caixa de envio em cm. Enquanto 'provisorio' for true em algum item, a loja só funciona em modo de teste (não cobra de verdade). Preços de prata, óleo e sal conforme o catálogo da SIER de 23/11/2026; o ALVA ainda é provisório. Pedido mínimo do Laboratório SIER: R$ 100 (sem contar o frete).",
   "loja": {
     "nome": "SIER",
     "slogan": "A essência em cada detalhe.",
@@ -7,9 +7,10 @@
     "whatsapp_numero": "5519998501133",
     "email": "sierprodutosnaturais@gmail.com",
     "midia_base": "https://willbillz.github.io/sier-vitrine/midia/",
-    "razao_social": "",
-    "cnpj": "",
-    "endereco": ""
+    "razao_social": "Sier Produtos Naturais",
+    "cnpj": "12.001.601/0001-06",
+    "endereco": "",
+    "pedido_minimo": 100
   },
   "produtos": [
     {
@@ -17,8 +18,8 @@
       "marca": "SIER",
       "nome": "Prata Coloidal",
       "conteudo": "1 L",
-      "preco": 89.9,
-      "provisorio": true,
+      "preco": 160,
+      "provisorio": false,
       "envio": {
         "peso": 1.4,
         "largura": 11,
@@ -39,8 +40,8 @@
       "marca": "SIER",
       "nome": "Óleo de Rícino",
       "conteudo": "30 ml",
-      "preco": 29.9,
-      "provisorio": true,
+      "preco": 30,
+      "provisorio": false,
       "envio": {
         "peso": 0.15,
         "largura": 6,
@@ -61,8 +62,8 @@
       "marca": "SIER",
       "nome": "Sal Integral",
       "conteudo": "1 kg",
-      "preco": 24.9,
-      "provisorio": true,
+      "preco": 25,
+      "provisorio": false,
       "envio": {
         "peso": 1.05,
         "largura": 18,

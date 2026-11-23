@@ -3,7 +3,7 @@
 import { randomBytes } from "node:crypto";
 import {
   json, lerCorpo, itensDoCarrinho, subtotal, cotarFrete, criarCobranca, cpfValido, soDigitos,
-  centavos, MODO_TESTE, TEM_PRECO_PROVISORIO,
+  centavos, MODO_TESTE, TEM_PRECO_PROVISORIO, PEDIDO_MINIMO,
 } from "./_lib.js";
 
 const obrig = (v, nome, max = 120) => {
@@ -21,6 +21,9 @@ export default async function handler(req, res) {
     }
     const { itens, cep, freteId, cliente: c = {} } = await lerCorpo(req);
     const lista = itensDoCarrinho(itens);
+    if (subtotal(lista) < PEDIDO_MINIMO) {
+      throw new Error(`O pedido mínimo é de ${PEDIDO_MINIMO.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} em produtos.`);
+    }
     const cliente = {
       nome: obrig(c.nome, "o nome"),
       cpf: obrig(c.cpf, "o CPF", 20),

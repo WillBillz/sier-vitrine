@@ -29,6 +29,8 @@ let pedidoVisivel = false; // a barra flutuante some quando a pessoa já está n
 function salvar() { try { localStorage.setItem("sier-carrinho", JSON.stringify(carrinho)); } catch {} }
 const itens = () => Object.entries(carrinho).map(([id, qtd]) => ({ id, qtd }));
 const subtotal = () => itens().reduce((s, it) => s + produto(it.id).preco * it.qtd, 0);
+const MINIMO = Number(CAT.loja.pedido_minimo) || 0;
+const faltaMinimo = () => Math.max(0, MINIMO - subtotal());
 
 function mudou() {
   salvar();
@@ -117,14 +119,17 @@ function fecharDados() {
   $("#continuar-dados").setAttribute("aria-expanded", "false");
 }
 function atualizarEtapa() {
-  const pronto = itens().length > 0 && freteEscolhido && cepCotado === digitos($("#cep").value);
+  const falta = itens().length > 0 ? faltaMinimo() : 0;
+  const pronto = itens().length > 0 && !falta && freteEscolhido && cepCotado === digitos($("#cep").value);
   $("#continuar-dados").disabled = !pronto;
-  $("#orientacao-etapa").textContent = pronto
+  $("#orientacao-etapa").textContent = falta
+    ? `O pedido mínimo é de ${brl(MINIMO)} em produtos. Faltam ${brl(falta)}.`
+    : pronto
     ? "Frete e total disponíveis abaixo. Confira os valores antes de informar seus dados."
     : "Adicione um produto e calcule o frete para continuar.";
 }
 $("#continuar-dados").addEventListener("click", () => {
-  if (!freteEscolhido || cepCotado !== digitos($("#cep").value) || !itens().length) return;
+  if (!freteEscolhido || cepCotado !== digitos($("#cep").value) || !itens().length || faltaMinimo()) return;
   $("#dados-etapa").hidden = false;
   $("#pagar").hidden = false;
   $("#continuar-dados").hidden = true;
@@ -216,6 +221,7 @@ function cpfValido(c) {
 f.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   if (!itens().length) return msg("#msg-pedido", "Seu carrinho está vazio.", "erro");
+  if (faltaMinimo()) return msg("#msg-pedido", `O pedido mínimo é de ${brl(MINIMO)} em produtos.`, "erro");
   if (!freteEscolhido || cepCotado !== digitos($("#cep").value)) return msg("#msg-pedido", "Calcule o frete para o seu CEP antes de continuar.", "erro");
   let primeiroErro = null;
   for (const campo of f.querySelectorAll("input[required]")) {

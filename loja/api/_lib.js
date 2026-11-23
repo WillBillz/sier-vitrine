@@ -9,6 +9,7 @@ export const CATALOGO = JSON.parse(readFileSync(join(AQUI, "..", "catalogo.json"
 const env = (k, padrao = "") => (process.env[k] ?? padrao).trim();
 // Modo de teste: sem chaves configuradas, ou MODO_TESTE=1, a loja simula frete e pagamento.
 export const MODO_TESTE = env("MODO_TESTE") === "1" || !env("ASAAS_API_KEY") || !env("MELHOR_ENVIO_TOKEN");
+export const PEDIDO_MINIMO = Number(CATALOGO.loja.pedido_minimo) || 0;
 export const TEM_PRECO_PROVISORIO = CATALOGO.produtos.some((p) => p.provisorio);
 
 const ASAAS_URL = env("ASAAS_AMBIENTE") === "producao" ? "https://api.asaas.com/v3" : "https://api-sandbox.asaas.com/v3";
