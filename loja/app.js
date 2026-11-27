@@ -18,11 +18,12 @@ const digitos = (s) => String(s).replace(/\D/g, "");
 const CAT = await (await fetch("catalogo.json")).json();
 const L = CAT.loja;
 const produto = (id) => CAT.produtos.find((p) => p.id === id);
+const wa = (t) => `https://wa.me/${L.whatsapp_numero}?text=${encodeURIComponent(t)}`;
 
 // ---------- carrinho (lembrado neste navegador) ----------
 let carrinho = {};
 try { carrinho = JSON.parse(localStorage.getItem("sier-carrinho") || "{}"); } catch { carrinho = {}; }
-for (const id of Object.keys(carrinho)) if (!produto(id) || !(carrinho[id] > 0)) delete carrinho[id];
+for (const id of Object.keys(carrinho)) if (!produto(id) || produto(id).sob_consulta || !(carrinho[id] > 0)) delete carrinho[id];
 let fretes = [], freteEscolhido = null, cepCotado = "";
 let pedidoVisivel = false; // a barra flutuante some quando a pessoa já está no pedido
 
@@ -60,7 +61,9 @@ function desenharGrade() {
     const imagem = el("img", { src: "assets/" + p.id + ".jpg", alt: p.marca + " " + p.nome + ", " + p.conteudo, loading: "lazy", width: "720", height: "1280" });
     const assistir = el("button", {type:"button", class:"assistir", onclick:()=>abrirVideo(p)}, "▷ Assistir ao vídeo");
     const midia = el("div", {class:"produto-midia"}, imagem, assistir);
-    const acoes = qtd
+    const acoes = p.sob_consulta
+      ? el("div", { class: "comprar" }, el("a", { class: "btn btn-pequeno", href: wa(`Olá! Tenho interesse no ${p.marca} ${p.nome} ${p.conteudo}.`), target: "_blank", rel: "noopener" }, "Pedir pelo WhatsApp"))
+      : qtd
       ? el("div", { class: "comprar" },
           el("div", { class: "qtd", role: "group", "aria-label": "Quantidade de " + p.nome },
             el("button", { type: "button", "aria-label": "Diminuir", onclick: () => definir(p.id, qtd - 1) }, "−"),
@@ -74,7 +77,9 @@ function desenharGrade() {
         el("span", { class: "marca-produto" }, momentos[p.id] || p.marca),
         el("h3", {}, p.nome),
         el("span", { class: "conteudo" }, p.conteudo),
-        el("div", { class: "preco" }, brl(p.preco), ...(p.provisorio ? [el("small", {}, "preço provisório")] : [])),
+        p.sob_consulta
+          ? el("div", { class: "preco" }, "Em breve", el("small", {}, "valor e pedido pelo WhatsApp"))
+          : el("div", { class: "preco" }, brl(p.preco), ...(p.provisorio ? [el("small", {}, "preço provisório")] : [])),
         el("p", { class: "descricao" }, p.descricao),
         el("details", {}, el("summary", {}, p.beneficios_titulo), el("ul", {}, ...p.beneficios.map((b) => el("li", {}, b)))),
         acoes));
@@ -252,7 +257,6 @@ f.addEventListener("submit", async (ev) => {
 });
 
 // ---------- contato e modo de teste ----------
-const wa = (t) => `https://wa.me/${L.whatsapp_numero}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll("[data-contato]").forEach(a => { a.href=wa("Olá! Gostaria de saber mais sobre os produtos SIER."); a.target="_blank"; a.rel="noopener"; });
 $("#whats-topo").href = wa("Olá! Vi a loja da SIER e tenho uma dúvida.");
 $("#whats-rodape").href = wa("Olá! Vi a loja da SIER.");

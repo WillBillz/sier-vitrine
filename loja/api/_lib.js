@@ -10,7 +10,8 @@ const env = (k, padrao = "") => (process.env[k] ?? padrao).trim();
 // Modo de teste: sem chaves configuradas, ou MODO_TESTE=1, a loja simula frete e pagamento.
 export const MODO_TESTE = env("MODO_TESTE") === "1" || !env("ASAAS_API_KEY") || !env("MELHOR_ENVIO_TOKEN");
 export const PEDIDO_MINIMO = Number(CATALOGO.loja.pedido_minimo) || 0;
-export const TEM_PRECO_PROVISORIO = CATALOGO.produtos.some((p) => p.provisorio);
+// Produtos "sob_consulta" (sem preço) não entram na sacola, então não bloqueiam a loja.
+export const TEM_PRECO_PROVISORIO = CATALOGO.produtos.some((p) => p.provisorio && !p.sob_consulta);
 
 const ASAAS_URL = env("ASAAS_AMBIENTE") === "producao" ? "https://api.asaas.com/v3" : "https://api-sandbox.asaas.com/v3";
 const ME_URL = env("MELHOR_ENVIO_AMBIENTE") === "producao" ? "https://melhorenvio.com.br" : "https://sandbox.melhorenvio.com.br";
@@ -53,6 +54,7 @@ export function itensDoCarrinho(itens) {
     const p = CATALOGO.produtos.find((x) => x.id === it?.id);
     const qtd = Math.floor(Number(it?.qtd));
     if (!p) throw new Error("Produto inválido no carrinho.");
+    if (p.sob_consulta || typeof p.preco !== "number") throw new Error(`${p.nome}: peça pelo WhatsApp.`);
     if (!(qtd >= 1 && qtd <= 20)) throw new Error("Quantidade inválida.");
     out.push({ ...p, qtd });
   }

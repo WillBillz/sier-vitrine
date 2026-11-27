@@ -1,5 +1,5 @@
 {
-  "_leia": "Preços em reais. Pesos em kg e medidas em cm. As regras de embalagem do frete ficam em \"envio\" (pesos da SIER de 26/11/2026). Enquanto 'provisorio' for true em algum item, a loja só funciona em modo de teste (não cobra de verdade). Preços de prata, óleo e sal conforme o catálogo da SIER de 23/11/2026; o ALVA ainda é provisório. Pedido mínimo do Laboratório SIER: R$ 100 (sem contar o frete).",
+  "_leia": "Preços em reais. Pesos em kg e medidas em cm. As regras de embalagem do frete ficam em \"envio\" (pesos da SIER de 26/11/2026). Enquanto 'provisorio' for true em algum item, a loja só funciona em modo de teste (não cobra de verdade). Preços de prata, óleo e sal conforme o catálogo da SIER de 23/11/2026; o ALVA fica sem preço (\"sob_consulta\": true), só pelo WhatsApp, até a SIER definir o valor. Pedido mínimo do Laboratório SIER: R$ 100 (sem contar o frete).",
   "loja": {
     "nome": "SIER",
     "slogan": "A essência em cada detalhe.",
@@ -66,8 +66,8 @@
       "marca": "ALVA",
       "nome": "Desodorante Cristal Natural",
       "conteudo": "60 g",
-      "preco": 39.9,
-      "provisorio": true,
+      "preco": null,
+      "sob_consulta": true,
       "descricao": "Desodorante em cristal de 60 g, sem perfume. Uma opção ALVA para a rotina de cuidados.",
       "beneficios_titulo": "Ver detalhes do produto",
       "beneficios": [
