@@ -1,5 +1,5 @@
 {
-  "_leia": "Preços em reais. Peso em kg e medidas da caixa de envio em cm. Enquanto 'provisorio' for true em algum item, a loja só funciona em modo de teste (não cobra de verdade). Preços de prata, óleo e sal conforme o catálogo da SIER de 23/11/2026; o ALVA ainda é provisório. Pedido mínimo do Laboratório SIER: R$ 100 (sem contar o frete).",
+  "_leia": "Preços em reais. Pesos em kg e medidas em cm. As regras de embalagem do frete ficam em \"envio\" (pesos da SIER de 26/11/2026). Enquanto 'provisorio' for true em algum item, a loja só funciona em modo de teste (não cobra de verdade). Preços de prata, óleo e sal conforme o catálogo da SIER de 23/11/2026; o ALVA ainda é provisório. Pedido mínimo do Laboratório SIER: R$ 100 (sem contar o frete).",
   "loja": {
     "nome": "SIER",
     "slogan": "A essência em cada detalhe.",
@@ -20,12 +20,6 @@
       "conteudo": "1 L",
       "preco": 160,
       "provisorio": false,
-      "envio": {
-        "peso": 1.4,
-        "largura": 11,
-        "altura": 30,
-        "comprimento": 11
-      },
       "descricao": "Partículas de prata suspensas em água, em frasco âmbar de 1 litro. Produção própria da SIER.",
       "beneficios_titulo": "Ver detalhes do produto",
       "beneficios": [
@@ -42,12 +36,6 @@
       "conteudo": "30 ml",
       "preco": 30,
       "provisorio": false,
-      "envio": {
-        "peso": 0.15,
-        "largura": 6,
-        "altura": 13,
-        "comprimento": 6
-      },
       "descricao": "Óleo puro em frasco conta-gotas de 30 ml. Confira os detalhes do produto antes de escolher.",
       "beneficios_titulo": "Ver detalhes do produto",
       "beneficios": [
@@ -64,12 +52,6 @@
       "conteudo": "1 kg",
       "preco": 25,
       "provisorio": false,
-      "envio": {
-        "peso": 1.05,
-        "largura": 18,
-        "altura": 26,
-        "comprimento": 8
-      },
       "descricao": "Sal não refinado em embalagem de 1 kg. Uma opção para o preparo das suas receitas.",
       "beneficios_titulo": "Ver detalhes do produto",
       "beneficios": [
@@ -86,12 +68,6 @@
       "conteudo": "60 g",
       "preco": 39.9,
       "provisorio": true,
-      "envio": {
-        "peso": 0.15,
-        "largura": 7,
-        "altura": 12,
-        "comprimento": 7
-      },
       "descricao": "Desodorante em cristal de 60 g, sem perfume. Uma opção ALVA para a rotina de cuidados.",
       "beneficios_titulo": "Ver detalhes do produto",
       "beneficios": [
@@ -101,5 +77,58 @@
         "Dura até 1 ano"
       ]
     }
-  ]
+  ],
+  "envio": {
+    "_leia": "Como a SIER embala: Prata + Sal ou Prata + Creme vão juntos na caixa longa. Prata ou Sal sem par vão na caixa média, que leva também 1 Óleo de Rícino. Itens pequenos que sobram vão na caixa quadrada, até 4 por caixa. Peso da caixa já inclui plástico bolha e fita.",
+    "caixas": {
+      "longa": {
+        "comprimento": 40,
+        "largura": 10,
+        "altura": 10,
+        "peso": 0.12
+      },
+      "media": {
+        "comprimento": 23,
+        "largura": 11,
+        "altura": 11,
+        "peso": 0.1,
+        "acompanha": 1
+      },
+      "quadrada": {
+        "comprimento": 15,
+        "largura": 15,
+        "altura": 13,
+        "peso": 0.1,
+        "capacidade": 4
+      }
+    },
+    "itens": {
+      "prata-coloidal": {
+        "peso": 1.1,
+        "tipo": "grande",
+        "par_longa": [
+          "sal-integral",
+          "creme-anti-ruga"
+        ]
+      },
+      "sal-integral": {
+        "peso": 1.1,
+        "tipo": "grande"
+      },
+      "oleo-de-ricino": {
+        "peso": 0.1,
+        "tipo": "pequeno",
+        "acompanha_media": true
+      },
+      "creme-anti-ruga": {
+        "peso": 0.1,
+        "tipo": "pequeno"
+      },
+      "alva-cristal-natural": {
+        "peso": 0.15,
+        "tipo": "pequeno",
+        "_leia": "peso provisório"
+      }
+    }
+  }
 }

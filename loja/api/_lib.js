@@ -62,6 +62,48 @@ export function itensDoCarrinho(itens) {
 export const centavos = (v) => Math.round(v * 100) / 100;
 export const subtotal = (itens) => centavos(itens.reduce((s, p) => s + p.preco * p.qtd, 0));
 
+// ---------- embalagem (como a SIER monta as caixas; regras em catalogo.json → "envio") ----------
+export function montarVolumes(itens) {
+  const { caixas, itens: regras } = CATALOGO.envio;
+  const unidades = [];
+  for (const p of itens) {
+    const r = regras[p.id];
+    if (!r) throw new Error(`Produto sem regra de envio: ${p.id}`);
+    for (let i = 0; i < p.qtd; i++) unidades.push({ id: p.id, ...r });
+  }
+  const tirar = (cond) => {
+    const i = unidades.findIndex(cond);
+    return i < 0 ? null : unidades.splice(i, 1)[0];
+  };
+  const volumes = [];
+  const caixa = (tipo, conteudo) => volumes.push({ tipo, conteudo, ...caixas[tipo] });
+
+  // 1. Pares na caixa longa, na ordem de preferência de "par_longa" (Prata + Sal, depois Prata + Creme)
+  for (const lider of unidades.filter((u) => u.par_longa)) {
+    for (const parId of lider.par_longa) {
+      if (!unidades.includes(lider)) break;
+      const par = tirar((u) => u.id === parId);
+      if (par) { tirar((u) => u === lider); caixa("longa", [lider, par]); }
+    }
+  }
+  // 2. Grandes sem par na caixa média, cada uma levando até "acompanha" itens que viajam junto (Óleo)
+  for (let g; (g = tirar((u) => u.tipo === "grande")); ) {
+    const conteudo = [g];
+    for (let k = 0; k < (caixas.media.acompanha || 0); k++) {
+      const extra = tirar((u) => u.acompanha_media);
+      if (extra) conteudo.push(extra);
+    }
+    caixa("media", conteudo);
+  }
+  // 3. Pequenos que sobraram na caixa quadrada
+  while (unidades.length) caixa("quadrada", unidades.splice(0, caixas.quadrada.capacidade));
+
+  return volumes.map((v) => ({
+    ...v,
+    pesoTotal: centavos(v.peso + v.conteudo.reduce((s, u) => s + u.peso, 0)),
+  }));
+}
+
 // ---------- frete (Melhor Envio) ----------
 export async function cotarFrete(cep, itens) {
   const destino = soDigitos(cep);
@@ -72,11 +114,10 @@ export async function cotarFrete(cep, itens) {
   const corpo = {
     from: { postal_code: origem },
     to: { postal_code: destino },
-    products: itens.map((p) => ({
-      id: p.id, quantity: p.qtd, weight: p.envio.peso, width: p.envio.largura,
-      height: p.envio.altura, length: p.envio.comprimento, insurance_value: p.preco,
+    volumes: montarVolumes(itens).map((v) => ({
+      height: v.altura, width: v.largura, length: v.comprimento, weight: v.pesoTotal,
     })),
-    options: { receipt: false, own_hand: false },
+    options: { insurance_value: subtotal(itens), receipt: false, own_hand: false },
   };
   const r = await fetch(`${ME_URL}/api/v2/me/shipment/calculate`, {
     method: "POST",
@@ -101,7 +142,7 @@ export async function cotarFrete(cep, itens) {
 }
 
 function freteSimulado(destino, itens) {
-  const peso = itens.reduce((s, p) => s + p.envio.peso * p.qtd, 0);
+  const peso = montarVolumes(itens).reduce((s, v) => s + v.pesoTotal, 0);
   const regiao = Number(destino[0]); // 0–1 SP; quanto maior o primeiro dígito, mais longe
   const base = 14 + regiao * 2.4 + peso * 6;
   return [
