@@ -130,7 +130,10 @@ export async function cotarFrete(cep, itens) {
     },
     body: JSON.stringify(corpo),
   });
-  if (!r.ok) throw new Error("Não foi possível calcular o frete agora. Tente de novo em instantes.");
+  if (!r.ok) {
+    console.error("Melhor Envio", r.status, (await r.text().catch(() => "")).slice(0, 500));
+    throw new Error("Não foi possível calcular o frete agora. Tente de novo em instantes.");
+  }
   const lista = await r.json();
   return (Array.isArray(lista) ? lista : [])
     .filter((o) => !o.error && (o.custom_price || o.price))
