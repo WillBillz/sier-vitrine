@@ -14,6 +14,9 @@ export const PEDIDO_MINIMO = Number(CATALOGO.loja.pedido_minimo) || 0;
 export const TEM_PRECO_PROVISORIO = CATALOGO.produtos.some((p) => p.provisorio && !p.sob_consulta);
 
 const ASAAS_URL = env("ASAAS_AMBIENTE") === "producao" ? "https://api.asaas.com/v3" : "https://api-sandbox.asaas.com/v3";
+// Endereço público da loja, para o Asaas devolver a pessoa depois do pagamento.
+// O domínio precisa estar cadastrado na conta Asaas da SIER (Configurações da conta → Informações → Site).
+const LOJA_URL = env("LOJA_URL", "https://sier-loja.vercel.app").replace(/\/+$/, "");
 const ME_URL = env("MELHOR_ENVIO_AMBIENTE") === "producao" ? "https://melhorenvio.com.br" : "https://sandbox.melhorenvio.com.br";
 
 export function json(res, status, corpo) {
@@ -187,6 +190,10 @@ export async function criarCobranca({ cliente, itens, frete, total, referencia }
   const pg = await asaas("/payments", {
     customer: c.id, billingType: "UNDEFINED", value: total, dueDate: venc,
     description: descricao, externalReference: referencia,
+    callback: {
+      successUrl: `${LOJA_URL}/obrigado.html?pedido=${encodeURIComponent(referencia)}`,
+      autoRedirect: true,
+    },
   });
   return { invoiceUrl: pg.invoiceUrl, id: pg.id, descricao };
 }

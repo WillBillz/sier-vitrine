@@ -42,6 +42,7 @@ vitrine anterior do GitHub Pages. Publicar a loja com APIs exige o ambiente desc
    - peso (kg) e medidas da caixa de envio (cm);
    - razão social, CNPJ e endereço da SIER, que aparecem no rodapé, como pede a lei do comércio eletrônico.
 4. **CEP de onde os pedidos saem.**
+5. **Site da loja cadastrado no Asaas:** em *Configurações da conta → Informações*, informe o endereço da loja (o mesmo de `LOJA_URL`). Sem isso, o Asaas recusa a volta automática para a loja depois do pagamento.
 
 ## Publicar na Vercel
 
@@ -56,6 +57,7 @@ vitrine anterior do GitHub Pages. Publicar a loja com APIs exige o ambiente desc
 | `MELHOR_ENVIO_TOKEN` | token do Melhor Envio da SIER |
 | `MELHOR_ENVIO_AMBIENTE` | `sandbox` ou `producao` |
 | `ORIGEM_CEP` | CEP de onde os pedidos saem |
+| `LOJA_URL` | endereço público da loja, para onde o Asaas devolve a pessoa depois de pagar (padrão `https://sier-loja.vercel.app`) |
 
 4. Clique em *Deploy*. Sem as variáveis, a loja sobe em modo de teste.
 5. Depois de testar no sandbox, troque os dois ambientes para `producao` e faça um novo deploy.
